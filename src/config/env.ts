@@ -6,8 +6,17 @@ export interface TotvsConfig {
   host: string;
   port: number;
   baseUrl: string;
+  protocol: 'http' | 'https';
   username: string;
   password: string;
+  loginPath: string;
+  pricePath?: string;
+  stockPath?: string;
+  availabilityPath?: string;
+  useMD5?: boolean;
+  debugAuth?: boolean;
+  logSensitive?: boolean;
+  strictLoginOnly?: boolean;
 }
 
 function parsePort(rawPort: string | undefined): number {
@@ -37,9 +46,18 @@ export function getTotvsConfig(): TotvsConfig {
   return {
     host: requireEnv('Host'),
     port: parsePort(process.env.Port),
-    baseUrl: requireEnv('Url'),
+    baseUrl: process.env.Url || '',
+    protocol: (process.env.Protocol === 'https' ? 'https' : 'http'),
     username: requireEnv('User'),
     password: requireEnv('Pass'),
+    loginPath: process.env.LoginPath || '/winthor/autenticacao/v1/login',
+    pricePath: process.env.PricePath || undefined,
+    stockPath: process.env.StockPath || undefined,
+    availabilityPath: process.env.AvailabilityPath || undefined,
+    useMD5: process.env.UseMD5 === 'true',
+    debugAuth: process.env.DebugAuth === 'true',
+    logSensitive: process.env.LogSensitive === 'true',
+    strictLoginOnly: process.env.StrictLoginOnly === 'true',
   };
 }
 
